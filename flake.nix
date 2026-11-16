@@ -34,8 +34,8 @@
                 devMode = true;
                 neovide = true;
                 terminalMode = true;
-                unwrappedConfig = "/home/aa/dev/nix/neovim";
-                baseConfig = lib.mkForce "/home/aa/dev/nix/introdus/aa/wrappers/neovim";
+                unwrappedConfig = "/home/aa/dev/nix/config/neovim";
+                baseConfig = lib.mkForce "/home/aa/dev/nix/config/introdus/wrappers/neovim";
                 # baseConfig = lib.mkForce "/home/aa/dev/nix/introdus/neovim-shared-config/wrappers/neovim";
               };
             };
@@ -67,7 +67,7 @@
     # Shared wrapper modules and configs
     introdus = {
       # url = "git+ssh://git@codeberg.org/fidgetingbits/introdus?ref=aa";
-      url = "path:///home/aa/dev/nix/introdus/aa";
+      url = "path:///home/aa/dev/nix/config/introdus";
     };
 
     neovim-nightly-overlay = {
