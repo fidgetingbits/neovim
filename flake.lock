@@ -102,8 +102,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1794830609,
-        "narHash": "sha256-azcfyzsYDkYUi9S3LI0coe7b9z3QU6xnQfvkZngxRE8=",
+        "lastModified": 1795066475,
+        "narHash": "sha256-MaRg3wT3MVBrQhnDqyJU9Ra/kHHU6U3mmLTgSFe0wao=",
         "path": "/home/aa/dev/nix/config/introdus",
         "type": "path"
       },

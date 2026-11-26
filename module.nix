@@ -102,7 +102,7 @@ in
           );
       };
       editing = {
-        data = lib.attrValues { inherit (pkgs.vimPlugins) nvim-early-retirement; };
+        data = lib.attrValues { inherit (pkgs.vimPlugins) nvim-early-retirement codediff-nvim; };
       };
       theme = {
         data = lib.attrValues {

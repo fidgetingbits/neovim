@@ -28,6 +28,19 @@ else
       Use settings.baseConfig in your wrapper to specify the introdus path]])
 end
 
+-- FIXME: This is a temporary test to check if we can filter out lsp spam
+local orig_notify = vim.notify
+vim.notify = function(msg, level, opts)
+  if
+    type(msg) == 'string'
+    and msg:find('ctags_lsp', 1, true)
+    and msg:find('didChangeConfiguration', 1, true)
+  then
+    return
+  end
+  return orig_notify(msg, level, opts)
+end
+
 -- Load plugins (from ./lua/) that extend the shared introdus plugins
 -- See https://codeberg.org/fidgetingbits/introdus/src/branch/aa/wrappers/neovim/
 nixInfo.lze.load({
