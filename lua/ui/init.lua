@@ -12,6 +12,8 @@ return {
   { import = MP:relpath('tabby') },
   { import = MP:relpath('toggleterm') },
   { import = MP:relpath('screenkey') },
+  { import = MP:relpath('colorful-winsep') },
+  { import = MP:relpath('incline') },
   {
     'ansi',
     lazy = false,
