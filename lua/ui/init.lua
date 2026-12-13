@@ -10,7 +10,6 @@ return {
   { import = MP:relpath('notifications') },
   { import = MP:relpath('snacks') },
   { import = MP:relpath('tabby') },
-  { import = MP:relpath('toggleterm') },
   { import = MP:relpath('screenkey') },
   { import = MP:relpath('colorful-winsep') },
   { import = MP:relpath('incline') },

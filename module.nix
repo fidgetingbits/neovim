@@ -94,13 +94,6 @@ in
                 lua-console
                 ;
             }
-          )
-          ++ lib.optionals config.settings.terminalMode (
-            lib.attrValues {
-              inherit (pkgs.vimPlugins)
-                toggleterm-nvim
-                ;
-            }
           );
       };
       editing = {
