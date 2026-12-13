@@ -2,8 +2,7 @@
 -- Not set to ... here because base init.lua isn't passed an arg
 
 local MP = ''
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
+-- Leader keys are set by introdus from settings.mapleader (see module.nix)
 vim.g.colorscheme = 'catppuccin'
 -- vim.g.colorscheme = 'kanagawa'
 -- vim.g.colorscheme = 'miasma'
@@ -17,16 +16,9 @@ local dir = vim.fn.fnamemodify(path, ':h')
 vim.opt.rtp:prepend(dir .. '/snippets/')
 vim.opt.rtp:prepend(dir .. '/snippets/vscode')
 
--- This config is derived from the shared introdus neovim wrapper config
--- so have introdus set things up for us
-local introdus_config = os.getenv('NVIM_BASE_CONFIG')
-if introdus_config then
-  vim.opt.runtimepath:prepend(introdus_config)
-  require('introdus')
-else
-  print([[ERROR: This config cannot run without introdus.
-      Use settings.baseConfig in your wrapper to specify the introdus path]])
-end
+-- Introdus has already been loaded at this point (by the introdus wrapper's
+-- `introdus` spec, which runs before this file), so nixInfo, lze and
+-- string.relpath are available.
 
 -- FIXME: This is a temporary test to check if we can filter out lsp spam
 local orig_notify = vim.notify
