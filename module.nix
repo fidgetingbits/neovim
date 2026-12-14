@@ -32,8 +32,8 @@ in
 
   config = {
     settings = {
-      # Introdus as the base config
-      baseConfig = "${inputs.introdus}/wrappers/neovim";
+      # NOTE: The introdus wrapper loads its own lua config (settings.baseConfig)
+      # before our init.lua, so we only point at our own config here.
       # When not in using hot reloading, this flakes /nix/store folder is the
       # config extending introdus
       wrappedConfig = "${configSource}";
