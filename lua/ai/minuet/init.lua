@@ -148,9 +148,9 @@ return {
             -- Accept one line
             accept_line = '<A-l>',
             -- Cycle to next completion
-            next = '<A-]>',
+            next = '<A-S-]>',
             -- Cycle to prev completion
-            prev = '<A-[>',
+            prev = '<A-S-[>',
             -- Dismiss completion
             -- Verify this falls back? Because we use it lots of places
             dismiss = nil,

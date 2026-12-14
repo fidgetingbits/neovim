@@ -36,3 +36,10 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.bo.bufhidden = 'delete'
   end,
 })
+
+vim.api.nvim_create_autocmd({ 'BufRead', 'BufNewFile' }, {
+  pattern = { '*.agentbugs', '*.*agentout' },
+  callback = function()
+    vim.bo.filetype = 'markdown'
+  end,
+})

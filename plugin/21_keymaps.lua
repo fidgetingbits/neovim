@@ -113,3 +113,6 @@ vim.keymap.set(
 vim.keymap.set({ 'n', 'v' }, ';', ':')
 
 -- stylua: ignore end
+
+vim.keymap.set({ 'i', 'n', 'o' }, '<A-]>', ':cnext', { desc = 'Quickfix Next' })
+vim.keymap.set({ 'i', 'n', 'o' }, '<A-[>', ':cprev', { desc = 'Quickfix Next' })

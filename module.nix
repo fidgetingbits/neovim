@@ -77,6 +77,8 @@ in
               marks-nvim
               nvim-highlight-colors
               scope-nvim # Per tabpage-scoped buffers
+              colorful-winsep-nvim # More obvious panes
+              incline-nvim
               ;
             inherit (config.nvim-lib.neovimPlugins)
               ansi
