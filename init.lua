@@ -41,6 +41,10 @@ vim.notify = function(msg, level, opts)
   return orig_notify(msg, level, opts)
 end
 
+-- FIXME: Move this
+vim.cmd('packadd nvim.difftool')
+vim.cmd('packadd cfilter')
+
 -- Load plugins (from ./lua/) that extend the shared introdus plugins
 -- See https://codeberg.org/fidgetingbits/introdus/src/branch/aa/wrappers/neovim/
 nixInfo.lze.load({
