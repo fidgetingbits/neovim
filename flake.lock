@@ -476,22 +476,6 @@
         "type": "github"
       }
     },
-    "plugins-telescope-toggleterm": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1644448110,
-        "narHash": "sha256-3LbOrix1sTadZh7z5wtwuNKsllqyl3IVhArWdwBCdhM=",
-        "owner": "da-moon",
-        "repo": "telescope-toggleterm.nvim",
-        "rev": "5c1402507f0ad01711196e5d27e9f0606f78b7d0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "da-moon",
-        "repo": "telescope-toggleterm.nvim",
-        "type": "github"
-      }
-    },
     "plugins-treesitter-textobjects": {
       "flake": false,
       "locked": {
@@ -559,7 +543,6 @@
         "plugins-modes": "plugins-modes",
         "plugins-neov-ime": "plugins-neov-ime",
         "plugins-screenkey": "plugins-screenkey",
-        "plugins-telescope-toggleterm": "plugins-telescope-toggleterm",
         "wrappers": "wrappers_2"
       }
     },

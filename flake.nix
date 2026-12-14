@@ -81,11 +81,6 @@
       flake = false;
     };
 
-    plugins-telescope-toggleterm = {
-      url = "github:da-moon/telescope-toggleterm.nvim";
-      flake = false;
-    };
-
     plugins-ansi = {
       url = "github:0xferrous/ansi.nvim";
       flake = false;
