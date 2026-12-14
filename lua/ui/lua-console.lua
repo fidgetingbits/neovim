@@ -2,6 +2,7 @@
 return {
   {
     'lua-console',
+    auto_enable = true, -- only installed with settings.devMode
     lazy = true,
     keys = {
       {

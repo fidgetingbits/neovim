@@ -37,40 +37,41 @@ end
 vim.cmd('packadd nvim.difftool')
 vim.cmd('packadd cfilter')
 
--- Load plugins (from ./lua/) that extend the shared introdus plugins
+-- Load plugins (from ./lua/) that extend the shared introdus plugins.
+-- `enabled = nixInfo.cat(...)` skips a module when its nix spec is disabled
+-- (lze ignores `category` on import specs).
 -- See https://codeberg.org/fidgetingbits/introdus/src/branch/aa/wrappers/neovim/
 nixInfo.lze.load({
   {
     import = MP:relpath('ai'),
-    category = 'ai',
+    enabled = nixInfo.cat('ai'),
   },
   {
     import = MP:relpath('editing'),
-    category = 'editing',
+    enabled = nixInfo.cat('editing'),
   },
   {
     import = MP:relpath('format'),
-    category = 'format',
+    enabled = nixInfo.cat('format'),
   },
   {
     import = MP:relpath('git'),
-    enabled = nixInfo(false, 'settings', 'devMode'),
-    category = 'git',
+    enabled = nixInfo.cat('git'),
   },
   {
     import = MP:relpath('lsp'),
-    category = 'lsp',
+    enabled = nixInfo.cat('lsp'),
   },
   {
     import = MP:relpath('markdown'),
-    category = 'markdown',
+    enabled = nixInfo.cat('markdown'),
   },
   {
     import = MP:relpath('theme'),
-    category = 'theme',
+    enabled = nixInfo.cat('theme'),
   },
   {
     import = MP:relpath('ui'),
-    category = 'ui',
+    enabled = nixInfo.cat('ui'),
   },
 })
