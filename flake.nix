@@ -8,7 +8,6 @@
       nixpkgs,
       wrappers,
       flake-parts,
-      introdus,
       neovim-nightly-overlay,
       ...
     }@inputs:
@@ -49,7 +48,7 @@
         };
 
       flake.wrappers = {
-        neovim = lib.modules.importApply ./module.nix (inputs // introdus.inputs);
+        neovim = lib.modules.importApply ./module.nix inputs;
         default = self.wrapperModules.neovim;
       };
     };

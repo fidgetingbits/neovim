@@ -8,23 +8,6 @@ inputs:
   pkgs,
   ...
 }:
-let
-  # FIXME: Make this work...
-  # configSource = lib.introdus.neovim.configSource ./.;
-  configSource = lib.fileset.toSource {
-    root = ./.;
-    fileset =
-      map (p: lib.optional (lib.pathExists p) p) [
-        ./init.lua
-        ./lua
-        ./after
-        ./plugin
-        ./snippets
-      ]
-      |> lib.flatten
-      |> lib.fileset.unions;
-  };
-in
 {
   imports = [
     inputs.introdus.wrapperModules.neovim
@@ -36,13 +19,11 @@ in
       # before our init.lua, so we only point at our own config here.
       # When not in using hot reloading, this flakes /nix/store folder is the
       # config extending introdus
-      wrappedConfig = "${configSource}";
+      wrappedConfig = "${config.nvim-lib.mkConfigSource ./.}";
     };
 
-    nvim-lib.pluginInputs = [
-      inputs
-      inputs.introdus
-    ];
+    # introdus adds its own plugin inputs; these lists are merged
+    nvim-lib.pluginInputs = [ inputs ];
 
     # NOTE: Specs are enabled by default
     specs = {
