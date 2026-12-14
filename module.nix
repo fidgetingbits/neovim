@@ -78,7 +78,13 @@ inputs:
           );
       };
       editing = {
-        data = lib.attrValues { inherit (pkgs.vimPlugins) nvim-early-retirement codediff-nvim; };
+        data = lib.attrValues {
+          inherit (pkgs.vimPlugins)
+            nvim-early-retirement
+            codediff-nvim
+            undotree # lua/editing/undotree.lua (<leader>U) had no plugin installed
+            ;
+        };
       };
       theme = {
         data = lib.attrValues {
