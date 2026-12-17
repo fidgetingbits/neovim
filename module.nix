@@ -77,7 +77,13 @@ inputs:
           );
       };
       editing = {
-        data = lib.attrValues { inherit (pkgs.vimPlugins) nvim-early-retirement codediff-nvim; };
+        data = lib.attrValues {
+          inherit (pkgs.vimPlugins)
+            nvim-early-retirement
+            codediff-nvim
+            undotree
+            ;
+        };
       };
       theme = {
         data = lib.attrValues {
