@@ -2,6 +2,7 @@
 return {
   {
     'lua-console',
+    auto_enable = true,
     lazy = true,
     keys = {
       {
