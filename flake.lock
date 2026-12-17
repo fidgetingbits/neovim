@@ -94,6 +94,7 @@
         "plugins-pick-resession": "plugins-pick-resession",
         "plugins-resession": "plugins-resession",
         "plugins-telescope-luasnip": "plugins-telescope-luasnip",
+        "plugins-telescope-toggleterm": "plugins-telescope-toggleterm",
         "plugins-treesitter-textobjects": "plugins-treesitter-textobjects",
         "plugins-zen-mode": "plugins-zen-mode",
         "pre-commit-hooks": "pre-commit-hooks",
@@ -102,8 +103,8 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1796480351,
-        "narHash": "sha256-4pQf1SYmijjxRfJlCk9idja+23r7GEZ+t1NQUekU9ew=",
+        "lastModified": 1797241870,
+        "narHash": "sha256-9RosNB3+WpzyIXe+OzyFyaVLtnWuLRLoRPtvNLJE3YI=",
         "path": "/home/aa/dev/nix/config/introdus",
         "type": "path"
       },
@@ -168,11 +169,11 @@
     },
     "nixpkgs-stable": {
       "locked": {
-        "lastModified": 1796288735,
-        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "lastModified": 1797089183,
+        "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
         "type": "github"
       },
       "original": {
@@ -473,6 +474,22 @@
       "original": {
         "owner": "benfowler",
         "repo": "telescope-luasnip.nvim",
+        "type": "github"
+      }
+    },
+    "plugins-telescope-toggleterm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1644448110,
+        "narHash": "sha256-3LbOrix1sTadZh7z5wtwuNKsllqyl3IVhArWdwBCdhM=",
+        "owner": "da-moon",
+        "repo": "telescope-toggleterm.nvim",
+        "rev": "5c1402507f0ad01711196e5d27e9f0606f78b7d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "da-moon",
+        "repo": "telescope-toggleterm.nvim",
         "type": "github"
       }
     },
