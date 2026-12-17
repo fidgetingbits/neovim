@@ -34,7 +34,7 @@
                 neovide = true;
                 terminalMode = true;
                 unwrappedConfig = "/home/aa/dev/nix/config/neovim";
-                baseConfig = lib.mkForce "/home/aa/dev/nix/config/introdus/wrappers/neovim";
+                baseConfig = "/home/aa/dev/nix/config/introdus/wrappers/neovim";
                 # baseConfig = lib.mkForce "/home/aa/dev/nix/introdus/neovim-shared-config/wrappers/neovim";
               };
             };

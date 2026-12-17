@@ -21,12 +21,6 @@ if vim.g.neovide then
   vim.g.neovide_padding_right = 10
   vim.g.neovide_padding_left = 10
 
-  local font = nixInfo(false, 'settings', 'guifont')
-  if font ~= '' then
-    vim.o.guifont = font
-    -- print('Set font to ' .. font)
-  end
-
   local utils = require('utils')
 
   -- FIXME: Likely move this
