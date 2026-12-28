@@ -26,11 +26,12 @@ if vim.g.neovide then
   -- FIXME: Likely move this
   vim.cmd.colorscheme(vim.g.colorscheme)
 
+  local flavor = (vim.g.colors_name or ''):match('^catppuccin%-(%l+)$')
   if vim.g.colors_name == 'miasma' then
     -- No built-in palette
     -- local colors =
-  elseif vim.g.colors_name == 'catppuccin-mocha' then
-    local colors = require('catppuccin.palettes').get_palette('mocha')
+  elseif flavor then
+    local colors = require('catppuccin.palettes').get_palette(flavor)
     vim.api.nvim_set_hl(0, 'Normal', { bg = colors.base })
     utils.set_cursor_colors(colors)
     utils.set_term_colors(colors)

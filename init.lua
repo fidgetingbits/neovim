@@ -6,6 +6,11 @@ local MP = ''
 vim.g.colorscheme = 'catppuccin'
 -- vim.g.colorscheme = 'kanagawa'
 -- vim.g.colorscheme = 'miasma'
+-- Set by nix-config on hosts with a light theme. catppuccin picks latte or mocha
+-- based on this
+if vim.env.NVIM_BACKGROUND then
+  vim.o.background = vim.env.NVIM_BACKGROUND
+end
 
 -- In order to keep our folders clean, we add runtime folders to allow luasnip
 -- to find our snippets lazily.
