@@ -284,6 +284,22 @@
         "type": "github"
       }
     },
+    "plugins-camouflage": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791908692,
+        "narHash": "sha256-k3pVUiP5cKJVmSyi7gEvLwJgkshYX/GsgowwDoTdjvw=",
+        "owner": "zeybek",
+        "repo": "camouflage.nvim",
+        "rev": "c193fd30f40a64d51213f4ba5885b5d5f6890a1d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "zeybek",
+        "repo": "camouflage.nvim",
+        "type": "github"
+      }
+    },
     "plugins-confirm-quit": {
       "flake": false,
       "locked": {
@@ -555,6 +571,7 @@
         "neovim-nightly-overlay": "neovim-nightly-overlay",
         "nixpkgs": "nixpkgs_2",
         "plugins-ansi": "plugins-ansi",
+        "plugins-camouflage": "plugins-camouflage",
         "plugins-haunt": "plugins-haunt",
         "plugins-lua-console": "plugins-lua-console",
         "plugins-modes": "plugins-modes",

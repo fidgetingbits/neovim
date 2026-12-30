@@ -85,6 +85,11 @@
       flake = false;
     };
 
+    plugins-camouflage = {
+      url = "github:zeybek/camouflage.nvim";
+      flake = false;
+    };
+
     plugins-modes = {
       url = "github:mvllow/modes.nvim";
       flake = false;

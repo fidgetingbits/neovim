@@ -62,6 +62,7 @@ inputs:
               ;
             inherit (config.nvim-lib.neovimPlugins)
               ansi
+              camouflage
               modes
               haunt
               screenkey
