@@ -22,9 +22,18 @@
         {
           pkgs,
           config,
+          system,
           ...
         }:
         {
+          # The introdus wrapper needs pkgs.unstable, which its overlay provides,
+          # and some plugins are unfree
+          wrappers.pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            overlays = [ inputs.introdus.overlays.default ];
+          };
+
           packages = {
             full = config.packages.neovim.wrap {
               # package = inputs.neovim-nightly-overlay.packages.${pkgs.stdenv.hostPlatform.system}.neovim-debug;
