@@ -32,7 +32,7 @@ return {
       end, { desc = 'Hide or show all values in this buffer' })
 
       local l = '<leader>H'
-      vim.keymap.set('n', l .. 'l', vim.cmd.CamouflageReveal, { desc = 'Show/hide values on line' })
+      vim.keymap.set('n', l .. 'l', require('reveal-value').toggle, { desc = 'Show/hide value' })
       vim.keymap.set(
         'n',
         l .. 'f',
