@@ -57,6 +57,13 @@ return {
         context_window = 512,
         request_timeout = 3,
 
+        -- Don't send buffers that turned completion off (eg sops-mask) to a provider
+        enable_predicates = {
+          function()
+            return vim.b.completion ~= false
+          end,
+        },
+
         -- Default - Swap with minuet provider <name>
         provider = default_provider.provider,
         provider_options = vim.tbl_extend('force', default_provider.provider_options, {
