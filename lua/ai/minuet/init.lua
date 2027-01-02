@@ -90,25 +90,9 @@ return {
         -- Presets (extra configs)
         -- https://github.com/milanglacier/minuet-ai.nvim#minuet-change_preset
         presets = {
-          -- Abstract this since it's duplicated with the default
           ossa = {
             provider = 'openai_fim_compatible',
-            provider_options = {
-              name = 'ossa',
-              api_key = 'LLAMA_SWAP_API_KEY',
-              end_point = 'http://ossa:11435/v1/completions',
-              model = 'Qwen 2.5 Coder 1.5B (Ultra Light)',
-              template = { -- See minuet README for details
-                prompt = function(context_before_cursor, context_after_cursor, _)
-                  return '<|fim_prefix|>'
-                    .. context_before_cursor
-                    .. '<|fim_suffix|>'
-                    .. context_after_cursor
-                    .. '<|fim_middle|>'
-                end,
-                suffix = false,
-              },
-            },
+            provider_options = vim.deepcopy(default_provider.provider_options),
           },
           oedo = {
             -- Configuration for cloud-based requests with large context window
@@ -126,19 +110,24 @@ return {
           openrouter = {
             provider = 'openai_compatible',
             provider_options = {
-              model = 'google/gemma-4-31b-it:free',
-              name = 'openrouter',
-              end_point = 'https://openrouter.ai/api/v1/chat/completions',
-              api_key = 'OPENROUTER_API_KEY',
+              openai_compatible = {
+                model = 'google/gemma-4-31b-it:free',
+                name = 'openrouter',
+                end_point = 'https://openrouter.ai/api/v1/chat/completions',
+                api_key = 'OPENROUTER_API_KEY',
+              },
             },
           },
 
           nvidia = {
             provider = 'openai_compatible',
             provider_options = {
-              model = 'qwen/qwen3-coder-480b-a35b-instruct',
-              end_point = 'https://integrate.api.nvidia.com/v1/chat/completions',
-              api_key = 'NVIDIA_API_KEY', -- build.nvidia.com, free tier: 1000 credits, 40 req/min
+              openai_compatible = {
+                model = 'qwen/qwen3-coder-480b-a35b-instruct',
+                name = 'nvidia',
+                end_point = 'https://integrate.api.nvidia.com/v1/chat/completions',
+                api_key = 'NVIDIA_API_KEY', -- build.nvidia.com, free tier: 1000 credits, 40 req/min
+              },
             },
           },
         },
