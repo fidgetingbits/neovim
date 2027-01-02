@@ -9,7 +9,7 @@ return function()
         -- FIXME: Make this a function or something
         -- 'tee /tmp/acp_in.log | claude-code-acp | tee /tmp/acp_out.log',
         string.format(
-          "export ANTHROPIC_API_KEY='%s'; env > /tmp/foo; tee /tmp/acp_in.log |  claude-code-acp --hide-claude-auth | tee /tmp/acp_out.log",
+          "export ANTHROPIC_API_KEY='%s'; tee /tmp/acp_in.log |  claude-code-acp --hide-claude-auth | tee /tmp/acp_out.log",
           vim.env.ANTHROPIC_API_KEY
         ),
       },
