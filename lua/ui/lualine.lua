@@ -24,13 +24,26 @@ local function mode()
   return mode_map[vim.fn.mode()] or 'U?'
 end
 
-local ok, minuet_lualine = pcall(require, 'minuet.lualine')
-
 return {
   {
     'lualine.nvim',
     event = 'DeferredUIEnter',
     after = function(_)
+      local lualine_x = { 'encoding', 'fileformat', 'filetype' }
+      -- minuet is only installed on development hosts
+      local ok, minuet_lualine = pcall(require, 'minuet.lualine')
+      if ok then
+        table.insert(lualine_x, 1, {
+          minuet_lualine,
+          -- the name displayed in the lualine. set to "provider", "model" or "both"
+          -- display_name = 'both',
+          -- separator between provider and model name for option "both"
+          -- provider_model_separator = ':',
+          -- whether show display_name when no completion requests are active
+          -- display_on_idle = false,
+        })
+      end
+
       require('lualine').setup({
         options = {
           icons_enabled = false,
@@ -57,19 +70,7 @@ return {
               end,
             },
           },
-          lualine_x = {
-            ok and minuet_lualine or nil,
-            -- the following is the default configuration
-            -- the name displayed in the lualine. set to "provider", "model" or "both"
-            -- display_name = 'both',
-            -- separator between provider and model name for option "both"
-            -- provider_model_separator = ':',
-            -- whether show display_name when no completion requests are active
-            -- display_on_idle = false,
-            'encoding',
-            'fileformat',
-            'filetype',
-          },
+          lualine_x = lualine_x,
         },
         inactive_sections = {
           lualine_b = {
