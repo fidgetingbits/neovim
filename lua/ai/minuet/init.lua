@@ -173,10 +173,10 @@ return {
         vim.cmd('Minuet virtualtext toggle')
       end, { desc = 'Minuet: enable/disable virtual text in buffer' })
 
-      local keymap = require('blink.cmp.config').keymap
       -- FIXME: Switch this ?
-      keymap['<A-y>'] = require('minuet').make_blink_map()
-      -- Manually invoke minuet completion.
+      vim.keymap.set('i', '<A-y>', function()
+        require('blink.cmp').show({ providers = { 'minuet' } })
+      end, { desc = 'Minuet: complete with blink' })
       require('blink.cmp').add_source_provider('minuet', {
         name = 'minuet',
         module = 'minuet.blink',
