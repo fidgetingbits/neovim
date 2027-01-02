@@ -18,9 +18,9 @@ local function explore_open_chats()
   end, 250)
 end
 
-function get_adapter_model()
-  vim.inspect(adapter)
-  return { '' }
+-- ACP adapters don't have a model
+local function get_adapter_model(adapter)
+  return adapter.model and adapter.model.name
 end
 
 -- FIXME: Move to a util module
@@ -84,7 +84,7 @@ return {
     { l .. 'h', function() vim.cmd("CodeCompanion") end, mode = { 'n' }, desc = 'CodeCompanion Inline Prompt' },
     { l .. 'c', function() vim.cmd("CodeCompanionActions") end, mode = { 'n', 'x' }, desc = 'CodeCompanion Actions' },
     { l .. 'f', explore_open_chats, mode = { 'n', }, desc = 'CodeCompanion Find Chats' },
-    { 'ga', function() vim.cmd("CodeCompanionChat add") end, mode = { 'x', }, { noremap = true, desc = 'CodeCompanion Add Selection to chat' }},
+    { 'ga', function() vim.cmd("CodeCompanionChat add") end, mode = { 'x', }, desc = 'CodeCompanion Add Selection to chat' },
   },
     after = function(_plugin)
       require('codecompanion').setup({
@@ -131,8 +131,8 @@ return {
             roles = {
               llm = function(adapter)
                 local adapter_name = adapter.name or 'CodeCompanion'
-                local model_name = adapter.model.name or adapter.model_params.model
-                return adapter_name .. ' (' .. model_name .. ')'
+                local model_name = get_adapter_model(adapter)
+                return model_name and adapter_name .. ' (' .. model_name .. ')' or adapter_name
               end,
               user = 'fidgetingbits',
             },
