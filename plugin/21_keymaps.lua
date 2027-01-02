@@ -6,8 +6,13 @@
 --
 -- [[ Copy / Paste ]]
 --
-vim.keymap.set({ "n", "o", }, 'gP', "i<CR><Esc>PkJxJx", { desc = "Paste line without breaks before cursor"} )
-vim.keymap.set({ "n", "o", }, 'gp', "a<CR><Esc>PkJxJx", { desc = "Paste line without breaks after cursor"} )
+local function paste_inline(after)
+  local text = vim.trim(vim.fn.getreg(vim.v.register)):gsub("%s*\n%s*", " ")
+  vim.api.nvim_put({ text }, "c", after, false)
+end
+
+vim.keymap.set("n", "gP", function() paste_inline(false) end, { desc = "Paste line without breaks before cursor" })
+vim.keymap.set("n", "gp", function() paste_inline(true) end, { desc = "Paste line without breaks after cursor" })
 
 --
 -- [[ Notifications ]]
