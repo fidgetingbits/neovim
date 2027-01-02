@@ -19,7 +19,7 @@ return {
             -- but still want to browse them
             hide_gitignored = false,
             -- Don't bother parsing lock files
-            never_show_by_pattern = { 'locks/*.lock' },
+            never_show_by_pattern = { '*/locks/*.lock' },
           },
         },
       })
