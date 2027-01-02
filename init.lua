@@ -25,19 +25,6 @@ vim.opt.rtp:prepend(dir .. '/snippets/vscode')
 -- `introdus` spec, which runs before this file), so nixInfo, lze and
 -- string.relpath are available.
 
--- FIXME: This is a temporary test to check if we can filter out lsp spam
-local orig_notify = vim.notify
-vim.notify = function(msg, level, opts)
-  if
-    type(msg) == 'string'
-    and msg:find('ctags_lsp', 1, true)
-    and msg:find('didChangeConfiguration', 1, true)
-  then
-    return
-  end
-  return orig_notify(msg, level, opts)
-end
-
 -- FIXME: Move this
 vim.cmd('packadd nvim.difftool')
 vim.cmd('packadd cfilter')
