@@ -57,7 +57,8 @@ vim.keymap.set(
 -- 4. Set undo breakpoint
 -- From: https://github.com/theopn/dotfiles/blob/c96a769b/vim/.vimrc
 -- NOTE: introdus maps the same thing to <C-s>
-vim.keymap.set({"i", "n", "o"}, "<C-S-s>", "<C-g>u<ESC>[s1z=`]a<C-g>u", { desc = "Auto-spell correct"})
+vim.keymap.set("i", "<C-S-s>", "<C-g>u<ESC>[s1z=`]a<C-g>u", { desc = "Auto-spell correct"})
+vim.keymap.set("n", "<C-S-s>", "m'[s1z=``", { desc = "Auto-spell correct"})
 
 -- sudo save
 vim.keymap.set(
