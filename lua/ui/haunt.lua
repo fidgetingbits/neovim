@@ -23,11 +23,10 @@ return {
     vim.keymap.set("n", l .. "l", haunt_picker.show , { desc = "Show Picker" })
 
     -- quickfix 
-    vim.keymap.set("n", l .. "q", haunt.to_quickfix , { desc = "Send Hauntings to QF Lix (buffer)" })
-
-    vim.keymap.set("n", l .. "Q", function()
+    vim.keymap.set("n", l .. "q", function()
       haunt.to_quickfix({ current_buffer = true })
-    end, { desc = "Send Hauntings to QF Lix (all)" })
+    end, { desc = "Send Hauntings to QF List (buffer)" })
+    vim.keymap.set("n", l .. "Q", haunt.to_quickfix , { desc = "Send Hauntings to QF List (all)" })
 
     -- yank
     vim.keymap.set("n", l .. "y", function()
