@@ -101,7 +101,7 @@ return {
               openai_fim_compatible = {
                 name = 'oedo',
                 api_key = 'LLAMA_SWAP_API_KEY',
-                model = 'Qwen 3.6 General 35B Q8 (Light)',
+                model = 'Qwen 2.5 Coder 7B (Light)',
                 end_point = 'http://oedo:11435/v1/completions',
               },
             },

@@ -41,7 +41,7 @@ return {
       type = 'openai_fim_compatible',
       default = 'coder',
       models = {
-        coder = 'Qwen 3.6 General 35B Q8 (Light)',
+        coder = 'Qwen 2.5 Coder 7B (Light)',
       },
 
       -- minuet provider_options
