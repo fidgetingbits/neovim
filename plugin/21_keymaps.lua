@@ -69,7 +69,7 @@ vim.keymap.set(
   )
 
 -- One less key to press? :P
-vim.keymap.set({ 'n', 'v' }, ';', ':')
+vim.keymap.set({ 'n', 'x' }, ';', ':')
 
 vim.keymap.set({ 'i', 'n', 'o' }, '<A-]>', '<cmd>cnext<CR>', { desc = 'Quickfix Next' })
 vim.keymap.set({ 'i', 'n', 'o' }, '<A-[>', '<cmd>cprev<CR>', { desc = 'Quickfix Previous' })
